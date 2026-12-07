@@ -1,0 +1,11 @@
+# Keep shell scripts LF so they stay executable on Linux/macOS.
+* text=auto
+*.sh   text eol=lf
+*.py   text eol=lf
+*.csv  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.txt  text eol=lf
+*.pdf  binary
+*.png  binary

@@ -1,0 +1,7 @@
+{
+  "path": "results/main/tuning/KP/split_2/selected_parameters.csv",
+  "sha256": "e50a3b44b4997600f460386ae1cd383ad9c8f131c08e8965d598129ae25cb9ad",
+  "selection": "internal homology-separated validation RMSE",
+  "test_used_for_selection": false,
+  "path_is_relative_to_repository": true
+}

@@ -1,0 +1,7 @@
+{
+  "path": "results/main/tuning/SA/split_2/selected_parameters.csv",
+  "sha256": "b8aacc91b56967fefbba1064a63e2c8679d8598e6370d2795184eb72e6477ccc",
+  "selection": "internal homology-separated validation RMSE",
+  "test_used_for_selection": false,
+  "path_is_relative_to_repository": true
+}

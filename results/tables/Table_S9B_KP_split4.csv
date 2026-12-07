@@ -1,0 +1,3 @@
+Method,Outer_test_R2,Outer_test_RMSE,Selected_alpha,Retained_dimensions
+PCA_supported,0.3597311550301065,0.561958819064203,10.0,903
+Full_white,-1.0910104675700985,1.0155502319430785,1000.0,903

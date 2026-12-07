@@ -1,0 +1,34 @@
+name: verify
+
+# The checks run on the frozen artefacts that ship with the repository, so no
+# dataset download, no GPU and no heavy dependencies are involved.  The benchmark
+# snapshot itself is not redistributed, so verify_data.py reports it as skipped
+# here; fetching it locally re-enables the full 6/6 SHA-256 check.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  archives:
+    name: data + table 3/table S9 consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the frozen data snapshot against its SHA-256 manifest
+        run: python src/99_tables/verify_data.py
+
+      - name: Rebuild Table 3 from the per-split records and compare to the paper
+        run: python src/99_tables/rebuild_table3.py
+
+      - name: Rebuild Table S9A/S9B from the per-split records and compare
+        run: python src/99_tables/rebuild_table_S9.py
+
+      - name: Byte-compile every script
+        run: python -m compileall -q src config
